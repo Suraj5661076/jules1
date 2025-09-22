@@ -1,0 +1,63 @@
+:root {
+    --success-green: #10B981;
+    --warning-yellow: #F59E0B;
+    --danger-red: #EF4444;
+    --background-color: #F9FAFB;
+    --text-color: #1F2937;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.text-success {
+    color: var(--success-green);
+}
+
+.bg-success {
+    background-color: var(--success-green);
+}
+
+.text-warning {
+    color: var(--warning-yellow);
+}
+
+.bg-warning {
+    background-color: var(--warning-yellow);
+}
+
+.text-danger {
+    color: var(--danger-red);
+}
+
+.bg-danger {
+    background-color: var(--danger-red);
+}
+
+#survival-cash.safe {
+    background-color: var(--success-green);
+    color: white;
+}
+
+#survival-cash.caution {
+    background-color: var(--warning-yellow);
+    color: white;
+}
+
+#survival-cash.danger {
+    background-color: var(--danger-red);
+    color: white;
+}
+
+#survival-status.safe {
+    color: var(--success-green);
+}
+
+#survival-status.caution {
+    color: var(--warning-yellow);
+}
+
+#survival-status.danger {
+    color: var(--danger-red);
+}

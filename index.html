@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashTracker Pro - Food Truck Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold">CashTracker Pro - Food Truck Edition</h1>
+            <p class="text-lg" id="current-date-time"></p>
+            <div class="mt-4">
+                <h2 class="text-2xl font-bold">TODAY'S SURVIVAL CASH: <span id="survival-cash" class="p-2 rounded-lg">$0</span></h2>
+            </div>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left Column -->
+            <div>
+                <!-- Today's Cash Reality -->
+                <section id="cash-reality" class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Today's Cash Reality</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="starting-cash" class="block text-sm font-medium">Starting Cash Today</label>
+                            <input type="number" id="starting-cash" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="e.g., 1000">
+                        </div>
+                        <div>
+                            <label for="today-location" class="block text-sm font-medium">Today's Location</label>
+                            <select id="today-location" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2">
+                                <!-- Options will be populated by JS -->
+                            </select>
+                        </div>
+                        <p>Fuel Cost to Location: <span id="fuel-cost" class="font-bold">$0</span></p>
+                        <div>
+                            <h4 class="text-lg font-semibold">Today's Ingredient Costs</h4>
+                            <div class="space-y-2 mt-2">
+                                <input type="number" id="meat-cost" class="ingredient-cost mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Meat/protein costs">
+                                <input type="number" id="veg-cost" class="ingredient-cost mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Vegetables/produce costs">
+                                <input type="number" id="bread-cost" class="ingredient-cost mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Bread/tortillas/buns">
+                                <input type="number" id="bev-cost" class="ingredient-cost mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Beverages/drinks">
+                                <input type="number" id="condiments-cost" class="ingredient-cost mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="Condiments/supplies">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold">CASH LEFT AFTER TODAY</h3>
+                            <p id="cash-left-after-today" class="text-4xl font-bold text-green-500">$0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weather Impact Calculator -->
+                <section id="weather-impact" class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">Weather Impact Calculator</h3>
+                    <div id="weather-info" class="text-center mb-4">
+                        <p>Weather data loading...</p>
+                    </div>
+                    <div>
+                        <label for="expected-sales" class="block text-sm font-medium">Expected Sales Today (Weather-Adjusted)</label>
+                        <input type="number" id="expected-sales" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2" placeholder="e.g., 800">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Tomorrow Survival Checker -->
+                <section id="tomorrow-survival" class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Tomorrow Survival Checker</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="tomorrow-location" class="block text-sm font-medium">Tomorrow's Planned Location</label>
+                            <select id="tomorrow-location" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm p-2">
+                                <!-- Options will be populated by JS -->
+                            </select>
+                        </div>
+                        <p>Tomorrow's Ingredient Costs: <span id="tomorrow-ingredients" class="font-bold">$0</span></p>
+                        <p>Tomorrow's Fuel Costs: <span id="tomorrow-fuel" class="font-bold">$0</span></p>
+                        <div class="text-center">
+                            <h3 class="text-2xl font-bold">DAYS UNTIL BROKE</h3>
+                            <p id="days-until-broke" class="text-4xl font-bold text-red-500">0</p>
+                            <p id="survival-status" class="text-2xl font-bold text-green-500">SAFE</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weekly Cash Projection -->
+                <section id="weekly-projection" class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <h3 class="text-2xl font-bold mb-4">Weekly Cash Projection</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="w-1/4 py-2">Day</th>
+                                    <th class="w-1/4 py-2">Sales</th>
+                                    <th class="w-1/4 py-2">Expenses</th>
+                                    <th class="w-1/4 py-2">Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weekly-projection-table">
+                                <!-- Rows will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4">
+                        <canvas id="cash-flow-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Emergency Actions -->
+                <section id="emergency-actions" class="bg-white p-6 rounded-lg shadow-md" style="display: none;">
+                    <h3 class="text-2xl font-bold mb-4 text-red-600">Emergency Actions</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button id="skip-location" class="bg-red-500 text-white p-2 rounded-lg">Skip Today's Location</button>
+                        <button id="reduce-menu" class="bg-red-500 text-white p-2 rounded-lg">Reduce Menu Items</button>
+                        <button id="emergency-catering" class="bg-yellow-500 text-white p-2 rounded-lg">Emergency Catering Alert</button>
+                        <button id="find-spot" class="bg-yellow-500 text-white p-2 rounded-lg">Find High-Traffic Spot</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
